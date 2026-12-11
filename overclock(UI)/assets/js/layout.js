@@ -44,134 +44,118 @@
   `;
 
 
-  function storeHeader(page) {
-    const authenticated = body.dataset.authenticated === "1";
+  
+function storeHeader(page) {
+  const authenticated = body.dataset.authenticated === "1";
 
-    const accountAction = authenticated
-      ? `
-        <a class="dropdown-item" href="logout.php">
-          <i class="bi bi-box-arrow-right me-2"></i>
-          Sign Out
-        </a>`
-      : `
-        <a class="dropdown-item text-primary fw-semibold" href="login.php">
-          <i class="bi bi-box-arrow-in-right me-2"></i>
-          Sign In
-        </a>`;
+  const accountAction = authenticated
+    ? `
+      <a class="dropdown-item" href="logout.php">
+        <i class="bi bi-box-arrow-right me-2"></i>
+        Sign Out
+      </a>`
+    : `
+      <a class="dropdown-item text-primary fw-semibold" href="../../account_management/login.php">
+        <i class="bi bi-box-arrow-in-right me-2"></i>
+        Sign In
+      </a>`;
 
-    const nav = [
-      ["products.php", "Shop All", "shop"],
-      ["products.php?category=Keyboards", "Keyboards", "keyboards"],
-      ["products.php?category=Mice", "Mice", "mice"],
-      ["products.php?category=Headsets", "Headsets", "headsets"],
-      ["products.php?category=Monitors", "Monitors", "monitors"],
-      ["products.php?category=Components", "Components", "components"],
-      ["products.php?deal=1", "Deals", "deals"]
-    ];
+  const nav = [
+    ["products.php", "Shop All", "shop"],
+    ["products.php?category=Keyboards", "Keyboards", "keyboards"],
+    ["products.php?category=Mice", "Mice", "mice"],
+    ["products.php?category=Headsets", "Headsets", "headsets"],
+    ["products.php?category=Monitors", "Monitors", "monitors"],
+    ["products.php?category=Components", "Components", "components"],
+    ["products.php?deal=1", "Deals", "deals"]
+  ];
 
-    const activeKey = page === "product" ? "shop" : page;
+  const activeKey = page === "product" ? "shop" : page;
 
-    return `
-      <div class="announcement-bar">
-        <span>
-          <i class="bi bi-lightning-charge-fill me-1"></i>
-          Free standard shipping on qualifying orders
-        </span>
-        <span class="announcement-divider">·</span>
-        <span>Shop Overclock performance gear</span>
-      </div>
+  return `
+    <div class="announcement-bar">
+      <span>
+        <i class="bi bi-lightning-charge-fill me-1"></i>
+        Free standard shipping on qualifying orders
+      </span>
+      <span class="announcement-divider">·</span>
+      <span>Shop Overclock performance gear</span>
+    </div>
 
-      <nav class="navbar navbar-expand-lg site-navbar">
-        <div class="container">
+    <nav class="navbar navbar-expand-lg site-navbar">
+      <div class="container">
 
-          <a class="navbar-brand" href="index.php" aria-label="Overclock Home">
-            ${logo}
-          </a>
+        <a class="navbar-brand" href="index.php" aria-label="Overclock Home">
+          ${logo}
+        </a>
 
-          <button
-            class="navbar-toggler border-0 text-white"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#mainNav"
-            aria-controls="mainNav"
-            aria-expanded="false"
-            aria-label="Toggle navigation">
-            <i class="bi bi-list fs-3"></i>
-          </button>
+        <button
+          class="navbar-toggler border-0 text-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <i class="bi bi-list fs-3"></i>
+        </button>
 
-          <div class="collapse navbar-collapse mt-2 mt-lg-0" id="mainNav">
+        <div class="collapse navbar-collapse mt-2 mt-lg-0" id="mainNav">
 
-            <ul class="navbar-nav me-auto ms-lg-3 mb-2 mb-lg-0">
-              ${nav.map(([href, label, key]) => `
-                <li class="nav-item">
-                  <a
-                    class="nav-link ${key === activeKey ? "active" : ""}"
-                    href="${href}"
-                    ${key === activeKey ? 'aria-current="page"' : ""}>
-                    ${label}
+          <ul class="navbar-nav me-auto ms-lg-3 mb-2 mb-lg-0">
+            ${nav.map(([href, label, key]) => `
+              <li class="nav-item">
+                <a
+                  class="nav-link ${key === activeKey ? "active" : ""}"
+                  href="${href}"
+                  ${key === activeKey ? 'aria-current="page"' : ""}>
+                  ${label}
+                </a>
+              </li>
+            `).join("")}
+          </ul>
+
+          <form
+            class="header-search d-none d-lg-flex me-2"
+            action="products.php"
+            method="get"
+            role="search">
+
+            <i class="bi bi-search"></i>
+
+            <input
+              class="form-control"
+              type="search"
+              name="q"
+              placeholder="Search products..."
+              aria-label="Search products">
+          </form>
+
+          <div class="d-flex align-items-center gap-1 header-actions">
+
+            <div class="dropdown">
+              <button
+                class="icon-link"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Account">
+                <i class="bi bi-person fs-6"></i>
+              </button>
+
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width:190px">
+                <li>
+                  <h6 class="dropdown-header">My Account</h6>
+                </li>
+
+                <li>
+                  <a class="dropdown-item" href="profile.php">
+                    <i class="bi bi-person-circle me-2"></i>
+                    My Profile
                   </a>
                 </li>
-              `).join("")}
-            </ul>
 
-            <form
-              class="header-search d-none d-lg-flex me-2"
-              action="products.php"
-              method="get"
-              role="search">
-
-              <i class="bi bi-search"></i>
-
-              <input
-                class="form-control"
-                type="search"
-                name="q"
-                placeholder="Search products..."
-                aria-label="Search products">
-            </form>
-
-            <div class="d-flex align-items-center gap-1 header-actions">
-
-              <div class="dropdown">
-  <button class="icon-link" type="button" data-bs-toggle="dropdown" aria-label="Account">
-    <i class="bi bi-person fs-6"></i>
-  </button>
-
-  <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width:190px">
-    <li>
-      <h6 class="dropdown-header">My Account</h6>
-    </li>
-
-    <li>
-      <a class="dropdown-item" href="profile.php">
-        <i class="bi bi-person-circle me-2"></i>My Profile
-      </a>
-    </li>
-
-    <li>
-      <a class="dropdown-item" href="change-password.php">
-        <i class="bi bi-shield-lock me-2"></i>Change Password
-      </a>
-    </li>
-
-    <li><hr class="dropdown-divider"></li>
-
-    <li>${accountAction}</li>
-  </ul>
-</div>
-
-                <ul class="dropdown-menu dropdown-menu-end shadow-sm oc-dropdown">
-                  <li>
-                    <h6 class="dropdown-header">Welcome!</h6>
-                  </li>
-
-                  <li>
-                    <a class="dropdown-item" href="profile.php">
-                      <i class="bi bi-person me-2"></i>
-                      My Profile
-                    </a>
-                  </li>
-
+                ${authenticated ? `
                   <li>
                     <a class="dropdown-item" href="orders.php">
                       <i class="bi bi-box-seam me-2"></i>
@@ -187,32 +171,39 @@
                   </li>
 
                   <li>
-                    <a class="dropdown-item" href="profile.php">
-                      <i class="bi bi-gear me-2"></i>
-                      Account Settings
+                    <a class="dropdown-item" href="change-password.php">
+                      <i class="bi bi-shield-lock me-2"></i>
+                      Change Password
                     </a>
                   </li>
+                ` : ""}
 
-                  <li><hr class="dropdown-divider"></li>
-                  <li>${accountAction}</li>
-                </ul>
-              </div>
+                <li><hr class="dropdown-divider"></li>
+                <li>${accountAction}</li>
+              </ul>
+            </div>
 
-              <a class="icon-link" href="wishlist.php" aria-label="Wishlist">
+            ${authenticated ? `
+              <a class="icon-link" href="orders.php" aria-label="My Orders" title="My Orders">
+                <i class="bi bi-box-seam fs-6"></i>
+              </a>
+
+              <a class="icon-link" href="wishlist.php" aria-label="Wishlist" title="Wishlist">
                 <i class="bi bi-heart fs-6"></i>
               </a>
+            ` : ""}
 
-              <a class="icon-link cart-link" href="cart.php" aria-label="Cart">
-                <i class="bi bi-cart3 fs-6"></i>
-                <span class="cart-badge">${getCartCount()}</span>
-              </a>
+            <a class="icon-link cart-link" href="cart.php" aria-label="Cart" title="Cart">
+              <i class="bi bi-cart3 fs-6"></i>
+              <span class="cart-badge">${getCartCount()}</span>
+            </a>
 
-            </div>
           </div>
         </div>
-      </nav>
-    `;
-  }
+      </div>
+    </nav>
+  `;
+}
 
 
   function storeFooter() {
@@ -283,14 +274,6 @@
             <a href="orders.php">Track Orders</a>
             <a href="wishlist.php">Wishlist</a>
             <a href="cart.php">Cart</a>
-          </div>
-
-          <div>
-            <h4>Support</h4>
-            <a href="#">Help Center</a>
-            <a href="#">Shipping Info</a>
-            <a href="#">Warranty</a>
-            <a href="#">Contact Us</a>
           </div>
 
           <div>

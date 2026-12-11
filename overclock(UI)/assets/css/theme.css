@@ -177,15 +177,15 @@ body[data-page="account"] .site-footer{margin-top:auto}
 .feature .bi{font-size:1.25rem;color:#4DA3FF}
 .feature strong{display:block;color:#E5EDF8;font-size:.82rem}
 .feature span{font-size:.74rem;color:#8DA3C0}
-.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.4fr;gap:1.5rem;padding:2.2rem 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:1.5rem;padding:2.2rem 0}
 .footer-grid h4{color:#E5EDF8;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem}
 .footer-grid a{display:block;color:#93A9C7;font-size:.82rem;text-decoration:none;padding:.2rem 0}
 .footer-grid a:hover{color:#fff}
 .footer-brand p{font-size:.8rem;color:#7E93B3;margin:.8rem 0 0;max-width:30ch}
 .footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.1rem 0;border-top:1px solid rgba(255,255,255,.08);font-size:.74rem;color:#7E93B3}
-@media(max-width:991px){
-  .footer-features{grid-template-columns:1fr 1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
+@media(min-width:992px){
+  .footer-grid > div:nth-child(2),
+  .footer-grid > div:nth-child(3){justify-self:center}
 }
 
 .form-label{font-size:.8rem;font-weight:600;color:#334155;margin-bottom:.35rem}
