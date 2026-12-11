@@ -1,4 +1,3 @@
-
 <?php
 return [
     'host' => 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com',
