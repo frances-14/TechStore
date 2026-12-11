@@ -1,4 +1,3 @@
-
 <?php
 include 'config.php';
 $isAdmin = ($_GET['type'] ?? '') === 'admin';
